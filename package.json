@@ -1,0 +1,61 @@
+{
+  "name": "@catalogworks/c2-deterministic-gradient",
+  "version": "1.0.2",
+  "description": "Deterministic gradient generators for C2",
+  "author": "@catalogworks",
+  "license": "MIT",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "browser": "./dist/browser.js",
+      "node": "./dist/server.js",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./browser": {
+      "types": "./dist/browser.d.ts",
+      "default": "./dist/browser.js"
+    },
+    "./server": {
+      "types": "./dist/server.d.ts",
+      "default": "./dist/server.js"
+    },
+    "./common": {
+      "types": "./dist/common.d.ts",
+      "default": "./dist/common.js"
+    }
+  },
+  "type": "module",
+  "scripts": {
+    "check": "biome check --write ./",
+    "clean": "rm -rf dist",
+    "build": "bun run ./build.ts",
+    "build:types": "tsc --module esnext --declarationDir ./dist/types --emitDeclarationOnly --declaration --declarationMap",
+    "prepublish": "bun run clean && bun run build"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "1.8.3",
+    "@happy-dom/global-registrator": "^14.12.3",
+    "@types/bun": "latest",
+    "dts-bundle-generator": "^9.5.1"
+  },
+  "peerDependencies": {
+    "typescript": "^5.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@napi-rs/canvas": {
+      "optional": true
+    }
+  },
+  "optionalDependencies": {
+    "@napi-rs/canvas": "^0.1.53"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  }
+}
